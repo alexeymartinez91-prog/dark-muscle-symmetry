@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>DARK MUSCLE Symmetry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707; --bg2:#0e0e0e; --panel:#131313; --panel2:#1a1a1a;
+  --line:#2a2a2a; --line-red:#5c0a0a;
+  --red:#e10600; --red-dark:#8f0400; --red-soft:#ff2b1f;
+  --white:#f5f2ee; --muted:#a8a29e; --muted2:#78716c;
+  --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  --radius:18px;
+  --bottom-padding:0px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:"Archivo",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+h1,h2,h3,.anton{font-family:"Anton",sans-serif;letter-spacing:.02em;font-weight:400;text-transform:uppercase}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 56px}
+
+/* NAV */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(7,7,7,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;overflow-x:auto;scrollbar-width:none}
+.topbar-in::-webkit-scrollbar{display:none}
+.brand{font-family:"Anton",sans-serif;font-size:19px;white-space:nowrap}
+.brand span{color:var(--red)}
+.topbar nav{display:flex;gap:6px;margin-left:auto}
+.topbar nav a{text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-radius:999px;white-space:nowrap;min-height:40px;display:flex;align-items:center}
+.topbar nav a:hover,.topbar nav a.active{color:#fff;background:#1f1f1f}
+.topbar nav a.cta{background:var(--red);color:#fff}
+
+/* HERO */
+.hero{padding:38px 0 8px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:end}
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-red);color:#ffb4ae;background:#1c0505;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+.hero h1{font-size:clamp(52px,9vw,104px);line-height:.92;margin:16px 0 14px}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--white)}
+.hero h1 .red{color:var(--red)}
+.hero p.lead{font-size:17px;line-height:1.6;color:#d6d3d1;max-width:56ch;margin:0}
+.hero p.lead strong{color:#fff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{appearance:none;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:800;font-size:15px;min-height:48px}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-soft)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid #3a3a3a}
+.btn-ghost:hover{border-color:#666}
+.btn-dark{background:#fff;color:#0a0a0a}
+.btn-small{padding:9px 14px;min-height:40px;font-size:13px;border-radius:10px}
+.hero-card{background:linear-gradient(160deg,#1a0505,#0d0d0d 55%);border:1px solid var(--line-red);border-radius:22px;padding:22px}
+.hero-card .hc-label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffb4ae}
+.hero-card .hc-score{font-family:"Anton",sans-serif;font-size:76px;line-height:1;margin:8px 0 2px}
+.hero-card .hc-score small{font-size:22px;color:var(--muted)}
+.hero-card p{color:var(--muted);font-size:14px;line-height:1.55;margin:8px 0 0}
+.hc-steps{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.hc-steps li{display:flex;gap:10px;font-size:14px;color:#e7e5e4;align-items:flex-start}
+.hc-steps b{flex:0 0 24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 6px}
+.strip div{border-top:3px solid var(--red);background:var(--panel);padding:14px;border-radius:0 0 12px 12px}
+.strip b{display:block;font-family:"Anton",sans-serif;font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+.strip span{font-size:13px;color:var(--muted);line-height:1.45;display:block;margin-top:4px}
+
+/* SECTIONS */
+section.blk{margin-top:44px;scroll-margin-top:84px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{font-size:clamp(30px,5vw,44px);margin:0;line-height:1}
+.sec-head h2 span{color:var(--red)}
+.sec-head p{color:var(--muted);margin:6px 0 0;max-width:62ch;line-height:1.55;font-size:15px}
+.num{font-family:"Archivo Narrow",sans-serif;font-weight:700;color:var(--red);letter-spacing:.2em;font-size:13px;text-transform:uppercase;display:block;margin-bottom:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card + .card{margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* FORM */
+.measures-layout{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+.bodybox{background:radial-gradient(120% 90% at 50% 0%,#220606 0%,#101010 60%);border:1px solid var(--line);border-radius:var(--radius);padding:18px 10px 12px;text-align:center;position:sticky;top:84px}
+.bodybox p{font-size:12.5px;color:var(--muted);margin:10px 6px 4px;line-height:1.5}
+.bodybox svg{max-width:210px;width:100%;height:auto}
+.pt{cursor:pointer}
+.pt circle.core{fill:var(--red);stroke:#fff;stroke-width:1.4}
+.pt circle.halo{fill:rgba(225,6,0,.25)}
+.pt:hover circle.core,.pt:focus circle.core{fill:#fff;stroke:var(--red)}
+.pt text{fill:#fff;font-size:9px;font-weight:700;font-family:"Archivo",sans-serif}
+fieldset{border:0;margin:0;padding:0}
+fieldset + fieldset{margin-top:22px}
+legend{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:17px;letter-spacing:.03em;margin-bottom:4px;padding:0}
+legend .lg-sub{display:block;font-family:"Archivo",sans-serif;text-transform:none;letter-spacing:0;font-size:13px;color:var(--muted);margin-top:4px;font-weight:500}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.fgrid.two{grid-template-columns:repeat(2,1fr)}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#e7e5e4}
+.field label span{color:var(--muted2);font-weight:500}
+.field input,.field select{width:100%;background:#0b0b0b;border:1px solid #333;border-radius:11px;color:#fff;padding:11px 12px;font-size:16px;font-family:inherit}
+.field input:focus,.field select:focus{outline:2px solid var(--red);outline-offset:0;border-color:var(--red)}
+.field.flash input{animation:flash 1.1s ease}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px rgba(225,6,0,.45)}}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.hint{font-size:13px;color:var(--muted)}
+details.howto{margin-top:14px;background:#0d0d0d;border:1px dashed #333;border-radius:12px;padding:6px 14px}
+details.howto summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 0;display:flex;align-items:center}
+details.howto ul{margin:4px 0 12px;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.65}
+
+/* RESULTS */
+.empty{border:1.5px dashed #3a3a3a;border-radius:var(--radius);padding:30px 22px;text-align:center;color:var(--muted)}
+.empty b{color:#fff;font-family:"Anton",sans-serif;text-transform:uppercase;font-size:20px;display:block;margin-bottom:6px;letter-spacing:.02em}
+.results{display:none}
+.results.show{display:block}
+.score-layout{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:stretch}
+.dialbox{background:linear-gradient(165deg,#200505,#0d0d0d 60%);border:1px solid var(--line-red);border-radius:var(--radius);padding:22px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dialbox .verdict{font-family:"Anton",sans-serif;font-size:24px;text-transform:uppercase;margin-top:6px}
+.dialbox p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:8px 0 0}
+.mini-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px;width:100%}
+.mini-stats div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px}
+.mini-stats b{display:block;font-size:19px}
+.mini-stats span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.bar-row{display:grid;grid-template-columns:118px 1fr 86px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #222}
+.bar-row:last-child{border-bottom:0}
+.bar-row .m-name{font-weight:700;font-size:14px}
+.bar-row .m-name small{display:block;color:var(--muted2);font-weight:500;font-size:12px}
+.track{height:12px;background:#262626;border-radius:999px;overflow:hidden;position:relative}
+.track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red-dark),var(--red));width:0;transition:width .7s ease}
+.track.good i{background:linear-gradient(90deg,#15803d,#22c55e)}
+.track.over i{background:linear-gradient(90deg,#b45309,#f59e0b)}
+.m-val{text-align:right;font-size:13px;color:var(--muted)}
+.m-val b{color:#fff;font-size:15px;display:block}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-top:3px}
+.tag.fuerte{background:#052e16;color:#4ade80}
+.tag.medio{background:#2a1503;color:#fbbf24}
+.tag.debil{background:#2b0603;color:#f87171}
+.tag.pasado{background:#241a02;color:#facc15}
+.pair-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #222;font-size:14px;align-items:center}
+.pair-row:last-child{border-bottom:0}
+.pair-row .diff{font-weight:800}
+.diff.ok{color:#4ade80}.diff.mid{color:#fbbf24}.diff.bad{color:#f87171}
+ul.clean{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.clean li{display:flex;gap:10px;font-size:14.5px;line-height:1.5;color:#e7e5e4;align-items:flex-start}
+ul.clean li::before{content:"";flex:0 0 9px;height:9px;border-radius:2px;background:var(--red);margin-top:6px}
+ul.clean.green li::before{background:var(--ok)}
+
+/* STRENGTH */
+.rank-badge{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,#200505,#101010 65%);border:1px solid var(--line-red);border-radius:var(--radius);padding:18px 20px;margin-top:14px}
+.rank-badge .rk{font-family:"Anton",sans-serif;font-size:clamp(26px,4.5vw,38px);text-transform:uppercase;line-height:1}
+.rank-badge p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.rank-medal{flex:0 0 58px;height:58px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:"Anton",sans-serif;font-size:24px;color:#fff}
+.lvl-row{display:grid;grid-template-columns:130px 1fr 92px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #222}
+.lvl-row:last-child{border-bottom:0}
+.segs{display:flex;gap:4px}
+.segs i{flex:1;height:10px;border-radius:99px;background:#2b2b2b}
+.segs i.on{background:var(--red)}
+.segs i.on.top{background:#f59e0b}
+
+/* PLAN */
+.plan-day{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:18px 20px}
+.plan-day + .plan-day{margin-top:12px}
+.plan-day header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.day-letter{flex:0 0 46px;height:46px;border-radius:12px;background:var(--red);color:#fff;font-family:"Anton",sans-serif;font-size:22px;display:flex;align-items:center;justify-content:center}
+.plan-day h3{margin:0;font-size:20px}
+.plan-day .focus{margin-left:auto}
+.plan-day ul{margin:12px 0 0;padding-left:18px;color:#d6d3d1;line-height:1.65;font-size:14.5px}
+.plan-day ul b{color:#fff}
+.priority-note{background:#1c0505;border:1px solid var(--line-red);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-top:12px;color:#fecaca}
+.priority-note b{color:#fff}
+
+/* PROGRESS */
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.photo-slot{border:1.5px dashed #3a3a3a;border-radius:14px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px;cursor:pointer;background:#0d0d0d}
+.photo-slot:hover{border-color:var(--red)}
+.photo-slot img{width:100%;height:190px;object-fit:cover;border-radius:9px}
+.photo-slot b{font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.photo-slot span{font-size:12.5px;color:var(--muted)}
+.photo-slot input{display:none}
+table.log{width:100%;border-collapse:collapse;font-size:14px}
+table.log th,table.log td{padding:10px 8px;border-bottom:1px solid #222;text-align:left;vertical-align:top}
+table.log th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.del{background:none;border:1px solid #3a3a3a;color:#fca5a5;border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:700;min-height:36px}
+.share-card{background:linear-gradient(150deg,#e10600,#5c0300);border-radius:22px;padding:26px;color:#fff}
+.share-card .sc-brand{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.share-card .sc-score{font-family:"Anton",sans-serif;font-size:clamp(56px,10vw,84px);line-height:1;margin:8px 0}
+.share-card .sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.share-card .sc-grid div{background:rgba(0,0,0,.28);border-radius:12px;padding:12px}
+.share-card .sc-grid b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;opacity:.85;margin-bottom:4px;font-weight:800}
+.share-card .sc-grid span{font-size:15px;font-weight:600;line-height:1.4}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted2);font-size:13px;line-height:1.65}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:#fff;color:#111;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .measures-layout,.score-layout{grid-template-columns:1fr}
+  .bodybox{position:static}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .fgrid,.fgrid.two,.grid2{grid-template-columns:1fr}
+  .photos{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:96px 1fr 74px;gap:8px}
+  .lvl-row{grid-template-columns:104px 1fr 78px;gap:8px}
+  .strip{grid-template-columns:1fr 1fr}
+  .share-card .sc-grid{grid-template-columns:1fr}
+  table.log thead{display:none}
+  table.log tr{display:block;padding:8px 0;border-bottom:1px solid #222}
+  table.log td{display:flex;justify-content:space-between;border:0;padding:5px 4px;gap:14px}
+  table.log td::before{content:attr(data-l);color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">DARK <span>MUSCLE</span> · SYMMETRY</div>
+    <nav aria-label="Secciones">
+      <a href="#medidas">Medidas</a>
+      <a href="#simetria">Simetría</a>
+      <a href="#fuerza">Fuerza</a>
+      <a href="#plan">Mi plan</a>
+      <a href="#progreso">Progreso</a>
+      <a class="cta" href="#medidas">Empezar</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="kicker"><i></i> Sin IA · Sin escaneos · Cinta métrica y verdad</span>
+      <h1>Tu físico,<br><span class="outline">medido.</span><br><span class="red">Sin humo.</span></h1>
+      <p class="lead">La versión DARK MUSCLE de las apps de simetría: <strong>metes tus medidas reales</strong>, la app calcula tu simetría izquierda–derecha, compara tus proporciones con el ideal clásico del culturismo, detecta tus <strong>puntos fuertes y débiles</strong>, te monta el plan sobre las 4 sesiones DARK MUSCLE y te da tu <strong>ranking de fuerza</strong> por ejercicio.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#medidas">Medirme ahora</a>
+        <a class="btn btn-ghost" href="#fuerza">Ver mi ranking de fuerza</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Cómo funciona">
+      <div class="hc-label">Tu Symmetry Score</div>
+      <div class="hc-score"><span id="heroScore">—</span><small> /100</small></div>
+      <p id="heroScoreText">Todavía sin calcular. Mide, rellena el formulario y aquí aparecerá tu nota de simetría.</p>
+      <ul class="hc-steps">
+        <li><b>1</b><span>Mídete en frío, por la mañana, sin bombear.</span></li>
+        <li><b>2</b><span>Recibe tu score, tus proporciones y tus desequilibrios.</span></li>
+        <li><b>3</b><span>Entrena el plan priorizando lo que va por detrás.</span></li>
+        <li><b>4</b><span>Vuelve a medirte cada 4 semanas y sube tu progreso.</span></li>
+      </ul>
+    </aside>
+  </div>
+
+  <div class="strip" aria-label="Qué calcula la app">
+    <div><b>Simetría bilateral</b><span>Diferencia en cm y % entre tu lado derecho e izquierdo.</span></div>
+    <div><b>Proporción clásica</b><span>Tus medidas contra el ideal de McCallum, calculado desde tu muñeca.</span></div>
+    <div><b>V-Taper</b><span>Ratio hombros–cintura y pecho–cintura: la silueta que se ve.</span></div>
+    <div><b>Ranking de fuerza</b><span>Tu nivel por básico, comparado con tu peso corporal.</span></div>
+  </div>
+
+  <!-- 01 MEDIDAS -->
+  <section class="blk" id="medidas">
+    <div class="sec-head">
+      <div>
+        <span class="num">01 — Tus medidas</span>
+        <h2>Mide <span>todo</span></h2>
+        <p>Todo en centímetros (el peso en kg). Toca un punto del cuerpo para ir directo a esa medida. Si te falta alguna, déjala vacía: el cálculo se hace con lo que haya, pero cuantas más pongas, más fino es el resultado.</p>
+      </div>
+    </div>
+
+    <div class="measures-layout">
+      <div class="bodybox" aria-label="Mapa corporal de medidas">
+        <svg viewBox="0 0 200 340" role="img" aria-label="Silueta frontal con puntos de medición">
+          <g fill="#262626" stroke="#3f3f46" stroke-width="1.5">
+            <circle cx="100" cy="26" r="17"/>
+            <path d="M100 43 L100 52 M70 62 Q100 48 130 62 L142 118 L128 122 L124 92 L122 150 L114 152 L112 210 L118 322 L104 322 L100 235 L96 322 L82 322 L88 210 L86 152 L78 150 L76 92 L72 122 L58 118 L70 62 Z"/>
+          </g>
+          <g class="pt" data-target="f-cuello" tabindex="0" role="button" aria-label="Ir a cuello"><circle class="halo" cx="100" cy="48" r="11"/><circle class="core" cx="100" cy="48" r="5.5"/><text x="112" y="51">Cuello</text></g>
+          <g class="pt" data-target="f-hombros" tabindex="0" role="button" aria-label="Ir a hombros"><circle class="halo" cx="66" cy="66" r="11"/><circle class="core" cx="66" cy="66" r="5.5"/><text x="8" y="69">Hombros</text></g>
+          <g class="pt" data-target="f-pecho" tabindex="0" role="button" aria-label="Ir a pecho"><circle class="halo" cx="100" cy="102" r="11"/><circle class="core" cx="100" cy="102" r="5.5"/><text x="114" y="105">Pecho</text></g>
+          <g class="pt" data-target="f-brazoD" tabindex="0" role="button" aria-label="Ir a brazo"><circle class="halo" cx="63" cy="112" r="11"/><circle class="core" cx="63" cy="112" r="5.5"/><text x="12" y="115">Brazo</text></g>
+          <g class="pt" data-target="f-anteD" tabindex="0" role="button" aria-label="Ir a antebrazo"><circle class="halo" cx="70" cy="146" r="11"/><circle class="core" cx="70" cy="146" r="5.5"/><text x="6" y="149">Antebrazo</text></g>
+          <g class="pt" data-target="f-cintura" tabindex="0" role="button" aria-label="Ir a cintura"><circle class="halo" cx="100" cy="152" r="11"/><circle class="core" cx="100" cy="152" r="5.5"/><text x="114" y="155">Cintura</text></g>
+          <g class="pt" data-target="f-cadera" tabindex="0" role="button" aria-label="Ir a cadera"><circle class="halo" cx="100" cy="182" r="11"/><circle class="core" cx="100" cy="182" r="5.5"/><text x="114" y="185">Cadera</text></g>
+          <g class="pt" data-target="f-musloD" tabindex="0" role="button" aria-label="Ir a muslo"><circle class="halo" cx="90" cy="238" r="11"/><circle class="core" cx="90" cy="238" r="5.5"/><text x="28" y="241">Muslo</text></g>
+          <g class="pt" data-target="f-gemeloD" tabindex="0" role="button" aria-label="Ir a gemelo"><circle class="halo" cx="108" cy="292" r="11"/><circle class="core" cx="108" cy="292" r="5.5"/><text x="122" y="295">Gemelo</text></g>
+        </svg>
+        <p>Toca un punto rojo para saltar a esa casilla. Mide ambos lados: ahí es donde salen los desequilibrios.</p>
+      </div>
+
+      <form class="card" id="measureForm" novalidate>
+        <fieldset>
+          <legend>Base <span class="lg-sub">La muñeca manda: de ella salen tus proporciones ideales clásicas.</span></legend>
+          <div class="fgrid">
+            <div class="field"><label for="f-altura">Altura <span>(cm)</span></label><input id="f-altura" type="number" inputmode="decimal" min="120" max="230" step="0.1" placeholder="178"></div>
+            <div class="field"><label for="f-peso">Peso <span>(kg)</span></label><input id="f-peso" type="number" inputmode="decimal" min="35" max="250" step="0.1" placeholder="82"></div>
+            <div class="field"><label for="f-muneca">Muñeca <span>(cm)</span></label><input id="f-muneca" type="number" inputmode="decimal" min="12" max="26" step="0.1" placeholder="17.5"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Torso</legend>
+          <div class="fgrid">
+            <div class="field"><label for="f-cuello">Cuello <span>(cm)</span></label><input id="f-cuello" type="number" inputmode="decimal" min="0" step="0.1" placeholder="41"></div>
+            <div class="field"><label for="f-hombros">Hombros <span>(cm, contorno)</span></label><input id="f-hombros" type="number" inputmode="decimal" min="0" step="0.1" placeholder="122"></div>
+            <div class="field"><label for="f-pecho">Pecho <span>(cm)</span></label><input id="f-pecho" type="number" inputmode="decimal" min="0" step="0.1" placeholder="108"></div>
+            <div class="field"><label for="f-cintura">Cintura <span>(cm, ombligo)</span></label><input id="f-cintura" type="number" inputmode="decimal" min="0" step="0.1" placeholder="82"></div>
+            <div class="field"><label for="f-cadera">Cadera <span>(cm)</span></label><input id="f-cadera" type="number" inputmode="decimal" min="0" step="0.1" placeholder="98"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Brazos <span class="lg-sub">Brazo en flexión, en el punto más alto. Antebrazo en su parte más ancha.</span></legend>
+          <div class="fgrid two">
+            <div class="field"><label for="f-brazoD">Brazo derecho <span>(cm)</span></label><input id="f-brazoD" type="number" inputmode="decimal" min="0" step="0.1" placeholder="41"></div>
+            <div class="field"><label for="f-brazoI">Brazo izquierdo <span>(cm)</span></label><input id="f-brazoI" type="number" inputmode="decimal" min="0" step="0.1" placeholder="40.5"></div>
+            <div class="field"><label for="f-anteD">Antebrazo derecho <span>(cm)</span></label><input id="f-anteD" type="number" inputmode="decimal" min="0" step="0.1" placeholder="33"></div>
+            <div class="field"><label for="f-anteI">Antebrazo izquierdo <span>(cm)</span></label><input id="f-anteI" type="number" inputmode="decimal" min="0" step="0.1" placeholder="32.5"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Piernas <span class="lg-sub">Muslo en el punto más alto, bajo el glúteo. Gemelo de pie, en su parte más ancha.</span></legend>
+          <div class="fgrid two">
+            <div class="field"><label for="f-musloD">Muslo derecho <span>(cm)</span></label><input id="f-musloD" type="number" inputmode="decimal" min="0" step="0.1" placeholder="62"></div>
+            <div class="field"><label for="f-musloI">Muslo izquierdo <span>(cm)</span></label><input id="f-musloI" type="number" inputmode="decimal" min="0" step="0.1" placeholder="61"></div>
+            <div class="field"><label for="f-gemeloD">Gemelo derecho <span>(cm)</span></label><input id="f-gemeloD" type="number" inputmode="decimal" min="0" step="0.1" placeholder="40"></div>
+            <div class="field"><label for="f-gemeloI">Gemelo izquierdo <span>(cm)</span></label><input id="f-gemeloI" type="number" inputmode="decimal" min="0" step="0.1" placeholder="39.5"></div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-red" type="submit">Calcular mi simetría</button>
+          <button class="btn btn-ghost" type="button" id="demoBtn">Probar con un ejemplo</button>
+          <span class="hint">El ejemplo es ficticio, solo para ver cómo funciona la app.</span>
+        </div>
+
+        <details class="howto">
+          <summary>Cómo medirte bien (30 segundos)</summary>
+          <ul>
+            <li>Por la mañana, en ayunas o casi, sin entrenar antes: en frío y sin congestión.</li>
+            <li>Cinta flexible sobre la piel, sin apretar ni dejarla floja, siempre en el mismo punto.</li>
+            <li>Anota con un decimal (41,5) y repite cada medida dos veces; si difieren, quédate con la media.</li>
+            <li>Vuelve a medirte cada 4 semanas, el mismo día y a la misma hora.</li>
+          </ul>
+        </details>
+      </form>
+    </div>
+  </section>
+
+  <!-- 02 SIMETRÍA -->
+  <section class="blk" id="simetria">
+    <div class="sec-head">
+      <div>
+        <span class="num">02 — Resultado</span>
+        <h2>Tu <span>simetría</span></h2>
+        <p>Score de 0 a 100: mezcla tus proporciones frente al ideal clásico, tu equilibrio izquierda–derecha y tu V-taper. No es un diagnóstico médico: es una foto honesta de dónde estás y qué priorizar.</p>
+      </div>
+    </div>
+
+    <div class="empty" id="symEmpty">
+      <b>Sin datos todavía</b>
+      Rellena tus medidas arriba y pulsa «Calcular mi simetría». Aquí saldrá tu score, tus proporciones y tus puntos débiles.
+    </div>
+
+    <div class="results" id="symResults">
+      <div class="score-layout">
+        <div class="dialbox">
+          <svg width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="Marcador de simetría">
+            <circle cx="95" cy="95" r="80" fill="none" stroke="#2b2b2b" stroke-width="14"/>
+            <circle id="dialArc" cx="95" cy="95" r="80" fill="none" stroke="#e10600" stroke-width="14" stroke-linecap="round" stroke-dasharray="502.6" stroke-dashoffset="502.6" transform="rotate(-90 95 95)"/>
+            <text id="dialNum" x="95" y="102" text-anchor="middle" fill="#fff" font-family="Anton, sans-serif" font-size="52">0</text>
+            <text x="95" y="128" text-anchor="middle" fill="#a8a29e" font-size="12" font-weight="700" letter-spacing="2">SYMMETRY SCORE</text>
+          </svg>
+          <div class="verdict" id="verdict">—</div>
+          <p id="verdictText">—</p>
+          <div class="mini-stats">
+            <div><b id="msBilateral">—</b><span>Bilateral</span></div>
+            <div><b id="msProporcion">—</b><span>Proporción</span></div>
+            <div><b id="msVtaper">—</b><span>V-Taper</span></div>
+            <div><b id="msImc">—</b><span>IMC</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 6px;font-size:20px">Proporciones vs ideal clásico</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin:0 0 8px;line-height:1.55" id="idealNote">Ideal calculado con las fórmulas de McCallum desde tu muñeca.</p>
+          <div id="propBars"></div>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:14px">
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:20px">Izquierda vs derecha</h3>
+          <div id="pairList"></div>
+        </div>
+        <div>
+          <div class="card">
+            <h3 style="margin:0 0 10px;font-size:20px;color:#4ade80">Puntos fuertes</h3>
+            <ul class="clean green" id="strongList"></ul>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 10px;font-size:20px;color:#f87171">Puntos débiles — a priorizar</h3>
+            <ul class="clean" id="weakList"></ul>
+            <div class="priority-note" id="priorityNote" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 FUERZA -->
+  <section class="blk" id="fuerza">
+    <div class="sec-head">
+      <div>
+        <span class="num">03 — Fuerza</span>
+        <h2>Ranking por <span>ejercicio</span></h2>
+        <p>Mete tu mejor marca (1RM o el peso de tu mejor serie pesada) y tu peso corporal. La app lo compara con tu peso y te coloca en un nivel por ejercicio, como el ranking de Symmetry.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <form id="strengthForm" novalidate>
+        <div class="fgrid">
+          <div class="field"><label for="s-peso">Tu peso <span>(kg)</span></label><input id="s-peso" type="number" inputmode="decimal" min="35" max="250" step="0.1" placeholder="82"></div>
+          <div class="field"><label for="s-banca">Press banca <span>(kg)</span></label><input id="s-banca" type="number" inputmode="decimal" min="0" step="0.5" placeholder="100"></div>
+          <div class="field"><label for="s-sentadilla">Sentadilla <span>(kg)</span></label><input id="s-sentadilla" type="number" inputmode="decimal" min="0" step="0.5" placeholder="140"></div>
+          <div class="field"><label for="s-muerto">Peso muerto <span>(kg)</span></label><input id="s-muerto" type="number" inputmode="decimal" min="0" step="0.5" placeholder="180"></div>
+          <div class="field"><label for="s-militar">Press militar <span>(kg)</span></label><input id="s-militar" type="number" inputmode="decimal" min="0" step="0.5" placeholder="60"></div>
+          <div class="field"><label for="s-remo">Remo con barra <span>(kg)</span></label><input id="s-remo" type="number" inputmode="decimal" min="0" step="0.5" placeholder="90"></div>
+          <div class="field"><label for="s-dominadas">Dominadas <span>(reps estrictas)</span></label><input id="s-dominadas" type="number" inputmode="numeric" min="0" step="1" placeholder="12"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-red" type="submit">Calcular mi ranking</button>
+          <span class="hint">Niveles: Hierro inicial · En construcción · Sólido · Avanzado · Élite DARK MUSCLE.</span>
+        </div>
+      </form>
+      <div id="strengthOut" style="display:none">
+        <div id="lvlList"></div>
+        <div class="rank-badge">
+          <div class="rank-medal" id="rankMedal">—</div>
+          <div>
+            <div class="rk" id="rankName">—</div>
+            <p id="rankText">—</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PLAN -->
+  <section class="blk" id="plan">
+    <div class="sec-head">
+      <div>
+        <span class="num">04 — Entrenamiento</span>
+        <h2>Mi plan <span>DARK MUSCLE</span></h2>
+        <p>Estructura de 4 sesiones A–D de Alexey. El plan se reordena solo según tus puntos débiles: lo que va por detrás abre su sesión y recibe el trabajo extra. Calcula primero tu simetría para personalizarlo.</p>
+      </div>
+      <button class="btn btn-ghost btn-small" type="button" id="regenPlan">Recalcular plan</button>
+    </div>
+    <div id="planOut"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 10px;font-size:20px">Regla de sobrecarga progresiva</h3>
+      <ul class="clean">
+        <li><b>Anota todo:</b> ejercicio, peso, series y repeticiones de cada sesión. Sin registro no hay progresión.</li>
+        <li><b>Sube cuando toque:</b> si completas todas las series en el rango alto de repeticiones con 2 repeticiones en reserva (RIR 2), sube 2,5 kg en la siguiente sesión (1,25 kg por lado en mancuernas).</li>
+        <li><b>Lo débil, primero:</b> el grupo rezagado se entrena al inicio de su sesión, fresco, y con una serie extra antes de pasar al resto.</li>
+        <li><b>Unilateral contra desequilibrios:</b> si un lado va por detrás, empieza siempre por ese lado y haz las mismas repeticiones con ambos; el lado débil manda el tope.</li>
+        <li><b>Re-mide cada 4 semanas:</b> mismo día, misma hora, en frío. Si el punto débil no se mueve en 8 semanas, cambia el estímulo, no solo el peso.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 PROGRESO -->
+  <section class="blk" id="progreso">
+    <div class="sec-head">
+      <div>
+        <span class="num">05 — Seguimiento</span>
+        <h2>Tu <span>progreso</span></h2>
+        <p>Registra peso y medidas sesión a sesión, compara tus fotos de frente, lado y espalda, y genera tu tarjeta de resultado para compartirla en Instagram y etiquetar a @alexeymbonafau.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:20px">Fotos de progreso</h3>
+        <div class="photos">
+          <label class="photo-slot" data-slot="frente"><b>Frente</b><span>Toca para subir tu foto</span><input type="file" accept="image/*"></label>
+          <label class="photo-slot" data-slot="lado"><b>Lado</b><span>Toca para subir tu foto</span><input type="file" accept="image/*"></label>
+          <label class="photo-slot" data-slot="espalda"><b>Espalda</b><span>Toca para subir tu foto</span><input type="file" accept="image/*"></label>
+        </div>
+        <p class="hint" style="margin-top:12px">Misma luz, misma distancia y misma pose en cada revisión: así la comparación es real. Las fotos solo se ven aquí, en tu pantalla.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:20px">Registrar medición</h3>
+        <form id="logForm" novalidate>
+          <div class="fgrid two" style="grid-template-columns:1fr 1fr">
+            <div class="field"><label for="l-fecha">Fecha</label><input id="l-fecha" type="date"></div>
+            <div class="field"><label for="l-tipo">Qué registras</label>
+              <select id="l-tipo">
+                <option value="Peso corporal">Peso corporal (kg)</option>
+                <option value="Pecho">Pecho (cm)</option>
+                <option value="Cintura">Cintura (cm)</option>
+                <option value="Brazo derecho">Brazo derecho (cm)</option>
+                <option value="Brazo izquierdo">Brazo izquierdo (cm)</option>
+                <option value="Muslo derecho">Muslo derecho (cm)</option>
+                <option value="Muslo izquierdo">Muslo izquierdo (cm)</option>
+                <option value="Gemelo derecho">Gemelo derecho (cm)</option>
+                <option value="Gemelo izquierdo">Gemelo izquierdo (cm)</option>
+                <option value="Cuello">Cuello (cm)</option>
+                <option value="Hombros">Hombros (cm)</option>
+              </select>
+            </div>
+            <div class="field"><label for="l-valor">Valor</label><input id="l-valor" type="number" inputmode="decimal" min="0" step="0.1" placeholder="82.4"></div>
+            <div class="field"><label for="l-nota">Nota <span>(opcional)</span></label><input id="l-nota" type="text" maxlength="60" placeholder="Semana 4, en frío"></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-red" type="submit">Añadir al registro</button></div>
+        </form>
+        <div id="chartBox" style="margin-top:16px"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;font-size:20px">Registro</h3>
+      <div id="logEmpty" class="hint">Todavía no hay registros en esta sesión. Añade tu primera medición arriba: al calcular tu simetría también se guarda una foto fija de tus medidas de hoy.</div>
+      <div style="overflow-x:auto">
+        <table class="log" id="logTable" style="display:none">
+          <thead><tr><th>Fecha</th><th>Medida</th><th>Valor</th><th>Cambio</th><th>Nota</th><th></th></tr></thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px;align-items:start">
+      <div class="share-card" id="shareCard">
+        <div class="sc-brand">DARK MUSCLE · Symmetry</div>
+        <div class="sc-score"><span id="scScore">—</span><span style="font-size:24px"> /100</span></div>
+        <div style="font-family:'Anton',sans-serif;font-size:22px;text-transform:uppercase" id="scVerdict">Calcula tu simetría y comparte tu nota</div>
+        <div class="sc-grid">
+          <div><b>Punto fuerte</b><span id="scStrong">—</span></div>
+          <div><b>A mejorar</b><span id="scWeak">—</span></div>
+          <div><b>Ranking de fuerza</b><span id="scRank">Sin calcular</span></div>
+          <div><b>V-Taper</b><span id="scVtaper">—</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:20px">Compártelo y suma engagement</h3>
+        <ul class="clean">
+          <li>Copia el texto, súbelo con tu foto de progreso a stories o al feed y etiqueta a <b>@alexeymbonafau</b>.</li>
+          <li>Publica tu score cada 4 semanas: la serie «mi simetría» es la que hace que la gente vuelva a medirse y a comentar la suya.</li>
+          <li>Reta a un compañero: quien tenga el lado más desequilibrado, paga los cafés.</li>
+        </ul>
+        <div class="form-actions">
+          <button class="btn btn-red" type="button" id="copyShare">Copiar texto para Instagram</button>
+          <button class="btn btn-ghost" type="button" id="downloadCard">Descargar tarjeta (PNG)</button>
+        </div>
+        <p class="hint" id="shareHint">Calcula tu simetría para desbloquear tu tarjeta completa.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    DARK MUSCLE Symmetry — Alexey Martinez · Viana, España. Herramienta educativa de medición y entrenamiento: las proporciones «ideales» son la referencia clásica de McCallum para culturismo natural, no un estándar médico ni una promesa de resultados. Si una diferencia entre lados es grande o aparece de golpe, coméntalo con un profesional sanitario.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var state = { score:null, verdict:"", strong:[], weak:[], vtaper:null, rank:null, rankName:"", props:[], pairs:[] };
+var logEntries = [];
+
+function num(id){ var v = parseFloat(String($(id).value).replace(",",".")); return isFinite(v) && v>0 ? v : null; }
+function fmt(n,d){ return n==null||!isFinite(n) ? "—" : n.toFixed(d==null?1:d).replace(".",","); }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); },2600); }
+
+/* Body map points */
+document.querySelectorAll(".pt").forEach(function(g){
+  function go(){ var el=$(g.getAttribute("data-target")); if(!el) return; el.scrollIntoView({behavior:"smooth",block:"center"}); el.focus({preventScroll:true}); var f=el.closest(".field"); if(f){ f.classList.remove("flash"); void f.offsetWidth; f.classList.add("flash"); } }
+  g.addEventListener("click",go);
+  g.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+});
+
+/* ---------- SYMMETRY ---------- */
+var MUSCLES = [
+  {key:"cuello", name:"Cuello", factor:0.37, val:function(m){return m.cuello;}},
+  {key:"pecho", name:"Pecho", factor:1.00, val:function(m){return m.pecho;}},
+  {key:"cintura", name:"Cintura", factor:0.70, val:function(m){return m.cintura;}, inverse:true},
+  {key:"cadera", name:"Cadera", factor:0.85, val:function(m){return m.cadera;}},
+  {key:"brazo", name:"Brazo", factor:0.36, val:function(m){return avg(m.brazoD,m.brazoI);}},
+  {key:"antebrazo", name:"Antebrazo", factor:0.29, val:function(m){return avg(m.anteD,m.anteI);}},
+  {key:"muslo", name:"Muslo", factor:0.53, val:function(m){return avg(m.musloD,m.musloI);}},
+  {key:"gemelo", name:"Gemelo", factor:0.34, val:function(m){return avg(m.gemeloD,m.gemeloI);}}
+];
+function avg(a,b){ if(a&&b) return (a+b)/2; return a||b||null; }
+
+function readMeasures(){
+  return {
+    altura:num("f-altura"), peso:num("f-peso"), muneca:num("f-muneca"),
+    cuello:num("f-cuello"), hombros:num("f-hombros"), pecho:num("f-pecho"),
+    cintura:num("f-cintura"), cadera:num("f-cadera"),
+    brazoD:num("f-brazoD"), brazoI:num("f-brazoI"), anteD:num("f-anteD"), anteI:num("f-anteI"),
+    musloD:num("f-musloD"), musloI:num("f-musloI"), gemeloD:num("f-gemeloD"), gemeloI:num("f-gemeloI")
+  };
+}
+
+function tagFor(pct, inverse){
+  if(inverse){
+    if(pct<=102) return {cls:"fuerte", txt:"En su sitio"};
+    if(pct<=110) return {cls:"medio", txt:"Algo ancha"};
+    return {cls:"debil", txt:"A reducir"};
+  }
+  if(pct>=95 && pct<=108) return {cls:"fuerte", txt:"Fuerte"};
+  if(pct>=85 && pct<95) return {cls:"medio", txt:"En desarrollo"};
+  if(pct>108) return {cls:"pasado", txt:"Domina al resto"};
+  return {cls:"debil", txt:"Punto débil"};
+}
+
+function calculate(){
+  var m = readMeasures();
+  var filled = Object.keys(m).filter(function(k){return m[k]!=null;}).length;
+  if(!m.muneca && !m.pecho){ toast("Pon al menos tu muñeca o tu pecho para calcular las proporciones."); return null; }
+  if(filled < 5){ toast("Rellena al menos 5 medidas para un resultado fiable."); return null; }
+
+  /* Ideal McCallum: pecho ideal = 6,5 × muñeca */
+  var pechoIdeal = m.muneca ? 6.5*m.muneca : m.pecho;
+  var props = [];
+  MUSCLES.forEach(function(mu){
+    var v = mu.val(m); if(v==null) return;
+    var ideal = pechoIdeal*mu.factor;
+    var pct = v/ideal*100;
+    var scorePct = mu.inverse ? Math.max(0, 100 - Math.max(0,pct-100)*2.2) : Math.min(pct,100);
+    if(!mu.inverse && pct>108) scorePct = Math.max(70, 100-(pct-108)*1.5);
+    props.push({name:mu.name, val:v, ideal:ideal, pct:pct, score:scorePct, inverse:!!mu.inverse, tag:tagFor(pct,mu.inverse)});
+  });
+
+  /* Bilateral */
+  var pairDefs = [
+    {name:"Brazos", d:m.brazoD, i:m.brazoI},
+    {name:"Antebrazos", d:m.anteD, i:m.anteI},
+    {name:"Muslos", d:m.musloD, i:m.musloI},
+    {name:"Gemelos", d:m.gemeloD, i:m.gemeloI}
+  ];
+  var pairs = [], bilScores = [];
+  pairDefs.forEach(function(p){
+    if(p.d==null||p.i==null) return;
+    var diff = Math.abs(p.d-p.i);
+    var pctDiff = diff/Math.max(p.d,p.i)*100;
+    var s = Math.max(0, 100 - pctDiff*6);
+    bilScores.push(s);
+    pairs.push({name:p.name, d:p.d, i:p.i, diff:diff, pctDiff:pctDiff, score:s, bigger: p.d===p.i ? "Iguales" : (p.d>p.i ? "Derecho mayor" : "Izquierdo mayor")});
+  });
+  var bilAvg = bilScores.length ? bilScores.reduce(function(a,b){return a+b;},0)/bilScores.length : null;
+
+  /* V-taper */
+  var vtaper = (m.hombros && m.cintura) ? m.hombros/m.cintura : null;
+  var pechoCintura = (m.pecho && m.cintura) ? m.pecho/m.cintura : null;
+  var vtScore = null;
+  if(vtaper){ vtScore = Math.max(0, Math.min(100, (vtaper-1.15)/(1.62-1.15)*100)); }
+  else if(pechoCintura){ vtScore = Math.max(0, Math.min(100, (pechoCintura-1.05)/(1.45-1.05)*100)); vtaper = pechoCintura; }
+
+  var propAvg = props.length ? props.reduce(function(a,p){return a+p.score;},0)/props.length : null;
+  var parts = [];
+  if(propAvg!=null) parts.push({v:propAvg,w:0.5});
+  if(bilAvg!=null) parts.push({v:bilAvg,w:0.3});
+  if(vtScore!=null) parts.push({v:vtScore,w:0.2});
+  var wsum = parts.reduce(function(a,p){return a+p.w;},0);
+  var score = Math.round(parts.reduce(function(a,p){return a+p.v*p.w;},0)/wsum);
+
+  var verdict, vtext;
+  if(score>=90){ verdict="Simetría élite"; vtext="Proporciones muy cercanas al ideal clásico y lados equilibrados. Tu trabajo ahora es mantener y pulir detalles."; }
+  else if(score>=78){ verdict="Físico sólido"; vtext="Buena base y buen equilibrio. Con foco en tus puntos débiles durante 2–3 meses, el salto se nota en el espejo."; }
+  else if(score>=62){ verdict="En construcción"; vtext="Hay desequilibrios claros, y eso es una ventaja: sabes exactamente qué atacar. El plan de abajo ya está ordenado para eso."; }
+  else { verdict="Punto de partida"; vtext="Todo por construir, sin atajos: constancia, registro y re-medición cada 4 semanas. La simetría se gana mes a mes."; }
+
+  var sorted = props.slice().sort(function(a,b){return b.score-a.score;});
+  var strong = sorted.filter(function(p){return p.score>=88;}).slice(0,3);
+  var weak = sorted.filter(function(p){return p.score<88;}).sort(function(a,b){return a.score-b.score;}).slice(0,3);
+  pairs.forEach(function(p){ if(p.pctDiff>=4) weak.push({name:p.name+" (desequilibrio)", bilateral:true, pctDiff:p.pctDiff, bigger:p.bigger}); });
+
+  state.score=score; state.verdict=verdict; state.props=props; state.pairs=pairs;
+  state.strong=strong; state.weak=weak; state.vtaper=vtaper;
+  state.imc = (m.peso && m.altura) ? m.peso/Math.pow(m.altura/100,2) : null;
+
+  /* Render */
+  $("symEmpty").style.display="none";
+  $("symResults").classList.add("show");
+  var C=502.6;
+  $("dialArc").style.strokeDashoffset = String(C - C*score/100);
+  $("dialNum").textContent = score;
+  $("verdict").textContent = verdict;
+  $("verdictText").textContent = vtext;
+  $("msBilateral").textContent = bilAvg!=null ? Math.round(bilAvg) : "—";
+  $("msProporcion").textContent = propAvg!=null ? Math.round(propAvg) : "—";
+  $("msVtaper").textContent = vtaper!=null ? fmt(vtaper,2) : "—";
+  $("msImc").textContent = state.imc!=null ? fmt(state.imc,1) : "—";
+  $("idealNote").textContent = m.muneca
+    ? "Ideal de McCallum desde tu muñeca ("+fmt(m.muneca)+" cm): pecho ideal "+fmt(pechoIdeal)+" cm. El resto sale de ese pecho."
+    : "Sin muñeca: el ideal se ha calculado tomando tu pecho actual como referencia. Añade tu muñeca para el cálculo clásico completo.";
+
+  $("propBars").innerHTML = props.map(function(p){
+    var barCls = p.tag.cls==="fuerte" ? "good" : (p.tag.cls==="pasado" ? "over" : "");
+    var w = Math.min(p.pct,120)/120*100;
+    return '<div class="bar-row"><div class="m-name">'+p.name+'<small>ideal '+fmt(p.ideal)+' cm</small></div>'+
+      '<div class="track '+barCls+'"><i style="width:'+w+'%"></i></div>'+
+      '<div class="m-val"><b>'+fmt(p.val)+' cm</b>'+Math.round(p.pct)+'% del ideal<br><span class="tag '+p.tag.cls+'">'+p.tag.txt+'</span></div></div>';
+  }).join("");
+
+  $("pairList").innerHTML = pairs.length ? pairs.map(function(p){
+    var cls = p.pctDiff<2 ? "ok" : (p.pctDiff<4 ? "mid" : "bad");
+    var lbl = p.pctDiff<2 ? "Equilibrado" : (p.pctDiff<4 ? "Ligero desequilibrio" : "Desequilibrio a corregir");
+    return '<div class="pair-row"><div><b>'+p.name+'</b><br><span style="color:var(--muted);font-size:13px">D '+fmt(p.d)+' cm · I '+fmt(p.i)+' cm · '+p.bigger+'</span></div><div style="text-align:right"><span class="diff '+cls+'">'+fmt(p.diff)+' cm · '+fmt(p.pctDiff,1)+'%</span><br><span style="color:var(--muted);font-size:12.5px">'+lbl+'</span></div></div>';
+  }).join("") : '<p class="hint">Mide ambos lados de brazos, antebrazos, muslos y gemelos para ver esta parte.</p>';
+
+  $("strongList").innerHTML = strong.length ? strong.map(function(p){ return "<li><span><b>"+p.name+":</b> "+fmt(p.val)+" cm — "+Math.round(p.pct)+"% de su ideal. Mantenlo con el volumen actual.</span></li>"; }).join("") : "<li><span>Ningún grupo llega aún al 88% de su ideal. Es normal al empezar: el primero que cruce esa línea será tu primer punto fuerte.</span></li>";
+  $("weakList").innerHTML = weak.length ? weak.map(function(p){
+    if(p.bilateral) return "<li><span><b>"+p.name+":</b> "+fmt(p.pctDiff,1)+"% de diferencia entre lados ("+p.bigger.toLowerCase()+"). Trabajo unilateral empezando por el lado menor.</span></li>";
+    return "<li><span><b>"+p.name+":</b> "+fmt(p.val)+" cm frente a "+fmt(p.ideal)+" cm ideales ("+Math.round(p.pct)+"%). Es prioridad en tu plan.</span></li>";
+  }).join("") : "<li><span>Sin puntos débiles claros: todo está en rango. Sube el listón manteniendo proporciones.</span></li>";
+
+  var pn = $("priorityNote");
+  if(weak.length && !weak[0].bilateral){ pn.style.display="block"; pn.innerHTML = "<b>Prioridad nº 1: "+weak[0].name+".</b> Ábrele su sesión, añádele la serie extra y re-mide en 4 semanas. Tu plan de abajo ya lo trae aplicado."; }
+  else if(weak.length){ pn.style.display="block"; pn.innerHTML = "<b>Prioridad nº 1:</b> corregir el desequilibrio de "+weak[0].name.replace(" (desequilibrio)","")+". Empieza cada serie unilateral por el lado menor."; }
+  else pn.style.display="none";
+
+  /* Hero + share */
+  $("heroScore").textContent = score;
+  $("heroScoreText").textContent = verdict+" — bilateral "+(bilAvg!=null?Math.round(bilAvg):"—")+", proporción "+(propAvg!=null?Math.round(propAvg):"—")+(vtaper!=null?", V-taper "+fmt(vtaper,2):"")+".";
+  $("scScore").textContent = score;
+  $("scVerdict").textContent = verdict;
+  $("scStrong").textContent = strong.length ? strong.map(function(p){return p.name;}).join(", ") : "Por construir";
+  $("scWeak").textContent = weak.length ? weak.map(function(p){return p.name.replace(" (desequilibrio)","");}).join(", ") : "Ninguno claro";
+  $("scVtaper").textContent = vtaper!=null ? fmt(vtaper,2)+" (hombros/cintura)" : "—";
+  $("shareHint").textContent = "Tu tarjeta está lista: copia el texto y compártela con tu foto de progreso.";
+
+  buildPlan();
+  seedLog(m);
+  document.querySelector("#simetria").scrollIntoView({behavior:"smooth"});
+  toast("Simetría calculada: "+score+"/100 — "+verdict);
+  return m;
+}
+
+$("measureForm").addEventListener("submit", function(e){ e.preventDefault(); calculate(); });
+
+$("demoBtn").addEventListener("click", function(){
+  var demo = {"f-altura":178,"f-peso":82,"f-muneca":17.5,"f-cuello":41,"f-hombros":124,"f-pecho":109,"f-cintura":83,"f-cadera":97,"f-brazoD":41,"f-brazoI":40,"f-anteD":33,"f-anteI":32.4,"f-musloD":62,"f-musloI":61.2,"f-gemeloD":39,"f-gemeloI":40.2,"s-peso":82,"s-banca":105,"s-sentadilla":150,"s-muerto":185,"s-militar":62,"s-remo":95,"s-dominadas":13};
+  Object.keys(demo).forEach(function(id){ $(id).value = demo[id]; });
+  calculate();
+  calcStrength();
+  toast("Ejemplo cargado: mira tu score, tu ranking y tu plan.");
+});
+
+/* ---------- STRENGTH ---------- */
+var LEVELS = ["Hierro inicial","En construcción","Sólido","Avanzado","Élite DARK MUSCLE"];
+var LIFTS = [
+  {id:"s-banca", name:"Press banca", cuts:[0.5,0.75,1.0,1.25]},
+  {id:"s-sentadilla", name:"Sentadilla", cuts:[0.75,1.0,1.35,1.75]},
+  {id:"s-muerto", name:"Peso muerto", cuts:[1.0,1.25,1.6,2.0]},
+  {id:"s-militar", name:"Press militar", cuts:[0.35,0.5,0.65,0.85]},
+  {id:"s-remo", name:"Remo con barra", cuts:[0.5,0.7,0.9,1.1]}
+];
+function levelFor(ratio, cuts){ var l=0; cuts.forEach(function(c){ if(ratio>=c) l++; }); return l; }
+function segsHTML(level){
+  var s=""; for(var i=0;i<5;i++){ s += '<i class="'+(i<=level ? (level>=4?"on top":"on") : "")+'"></i>'; } return '<div class="segs">'+s+"</div>";
+}
+function calcStrength(){
+  var bw = num("s-peso") || num("f-peso");
+  var rows = [], levels = [];
+  LIFTS.forEach(function(l){
+    var kg = num(l.id); if(kg==null||!bw) return;
+    var ratio = kg/bw, lv = levelFor(ratio, l.cuts);
+    levels.push(lv);
+    rows.push({name:l.name, kg:kg, ratio:ratio, lv:lv});
+  });
+  var reps = num("s-dominadas");
+  var domLv = null;
+  if(reps!=null){
+    domLv = reps>=20?4 : reps>=15?3 : reps>=10?2 : reps>=5?1 : 0;
+    levels.push(domLv);
+    rows.push({name:"Dominadas", reps:reps, lv:domLv});
+  }
+  if(!rows.length){ toast("Pon tu peso y al menos una marca para ver tu ranking."); return; }
+  $("strengthOut").style.display="block";
+  $("lvlList").innerHTML = rows.map(function(r){
+    var mid = r.reps!=null ? r.reps+" reps estrictas" : fmt(r.kg,0)+" kg · ×"+fmt(r.ratio,2)+" tu peso";
+    return '<div class="lvl-row"><div><b>'+r.name+'</b></div>'+segsHTML(r.lv)+'<div style="text-align:right"><b>'+LEVELS[r.lv]+'</b><br><span style="color:var(--muted);font-size:12.5px">'+mid+'</span></div></div>';
+  }).join("");
+  var avgLv = levels.reduce(function(a,b){return a+b;},0)/levels.length;
+  var overall = Math.round(avgLv);
+  var total = ["s-banca","s-sentadilla","s-muerto"].map(function(id){return num(id);}).filter(Boolean).reduce(function(a,b){return a+b;},0);
+  state.rank = overall; state.rankName = LEVELS[overall];
+  $("rankMedal").textContent = ["I","II","III","IV","V"][overall];
+  $("rankName").textContent = LEVELS[overall];
+  $("rankText").textContent = "Nivel medio entre "+rows.length+" ejercicios."+(total? " Total banca + sentadilla + muerto: "+fmt(total,0)+" kg ("+fmt(total/bw,2)+"× tu peso).":"")+" Tu ejercicio más flojo manda el siguiente bloque de trabajo.";
+  $("scRank").textContent = LEVELS[overall];
+}
+$("strengthForm").addEventListener("submit", function(e){ e.preventDefault(); calcStrength(); });
+
+/* ---------- PLAN ---------- */
+var SESSIONS = [
+  {letter:"A", title:"Empuje y hombro", groups:["Pecho","Hombros","Tríceps (brazo)"], covers:["Pecho","Brazo"],
+   base:["Abre con el press principal de empuje, pesado y con técnica estricta.","Segundo bloque: hombro completo, con prioridad al deltoide lateral para anchura.","Cierra con tríceps: es 2/3 del brazo que se ve."]},
+  {letter:"B", title:"Pierna — cuádriceps", groups:["Cuádriceps","Gemelo"], covers:["Muslo","Gemelo"],
+   base:["Abre con el patrón de sentadilla como ejercicio principal.","Trabajo de cuádriceps en máquinas y unilaterales para igualar lados.","Gemelo de pie al final, rango completo y pausa abajo."]},
+  {letter:"C", title:"Espalda, deltoide posterior y bíceps", groups:["Espalda","Deltoide posterior","Bíceps (brazo)","Antebrazo"], covers:["Brazo","Antebrazo","Cuello"],
+   base:["Abre con tracción vertical u horizontal pesada: la espalda manda en el V-taper.","Deltoide posterior después: es el que redondea el hombro por detrás.","Cierra con bíceps y antebrazo, con agarres variados."]},
+  {letter:"D", title:"Pierna posterior, hombro y pecho superior", groups:["Cadena posterior","Hombro","Pecho superior"], covers:["Muslo","Gemelo","Pecho"],
+   base:["Abre con bisagra de cadera: cadena posterior y glúteo.","Segundo bloque de hombro de la semana: aquí se construye la anchura.","Pecho superior al final del empuje: inclina y llena la parte alta."]}
+];
+function buildPlan(){
+  var weakNames = state.weak.filter(function(w){return !w.bilateral;}).map(function(w){return w.name;});
+  var bilWeak = state.pairs.filter(function(p){return p.pctDiff>=4;});
+  var html = "";
+  SESSIONS.forEach(function(s){
+    var hit = s.covers.filter(function(c){ return weakNames.indexOf(c)>=0; });
+    var isPriority = hit.length>0;
+    html += '<article class="plan-day"><header><div class="day-letter">'+s.letter+'</div><div><h3>'+s.title+'</h3><span style="color:var(--muted);font-size:13px">'+s.groups.join(" · ")+'</span></div>'+
+      (isPriority ? '<span class="tag debil focus">Prioridad: '+hit.join(", ")+'</span>' : '<span class="tag fuerte focus">Mantener</span>')+
+      '</header><ul>'+
+      s.base.map(function(b,i){
+        if(isPriority && i===0) return "<li><b>Empieza por tu punto débil ("+hit.join(", ")+"):</b> primer ejercicio de la sesión, fresco, con 1 serie extra.</li><li>"+b+"</li>";
+        return "<li>"+b+"</li>";
+      }).join("")+
+      (bilWeak.length ? "<li><b>Corrección bilateral:</b> en los unilaterales de esta sesión empieza por el lado menor ("+bilWeak.map(function(p){return p.name.toLowerCase();}).join(", ")+") y no lo superes con el lado fuerte.</li>" : "")+
+      "</ul></article>";
+  });
+  if(!state.score){
+    html = '<div class="priority-note" style="margin-bottom:12px"><b>Plan base activo.</b> Calcula tu simetría arriba y este plan se reordena solo: tus puntos débiles abrirán su sesión con serie extra.</div>' + html;
+  }
+  $("planOut").innerHTML = html;
+}
+$("regenPlan").addEventListener("click", function(){ buildPlan(); toast(state.score ? "Plan actualizado con tus puntos débiles." : "Calcula primero tu simetría para personalizar el plan."); });
+buildPlan();
+
+/* ---------- PROGRESS LOG ---------- */
+function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+$("l-fecha").value = todayISO();
+
+function renderLog(){
+  var has = logEntries.length>0;
+  $("logEmpty").style.display = has ? "none" : "block";
+  $("logTable").style.display = has ? "table" : "none";
+  $("logBody").innerHTML = logEntries.map(function(e,idx){
+    var prev = null;
+    for(var i=idx-1;i>=0;i--){ if(logEntries[i].tipo===e.tipo){ prev=logEntries[i]; break; } }
+    var chg = "—";
+    if(prev){ var d = e.valor-prev.valor; chg = (d>0?"+":"")+fmt(d)+" "+(e.tipo==="Peso corporal"?"kg":(e.tipo.indexOf("cm")>=0?"":"")); chg = (d>0?"+":"")+fmt(d); }
+    return "<tr><td data-l='Fecha'>"+e.fecha+"</td><td data-l='Medida'><b>"+e.tipo+"</b></td><td data-l='Valor'>"+fmt(e.valor)+"</td><td data-l='Cambio'>"+chg+"</td><td data-l='Nota'>"+(e.nota||"—")+"</td><td><button class='del' data-del='"+idx+"' aria-label='Borrar registro'>Borrar</button></td></tr>";
+  }).join("");
+  document.querySelectorAll("[data-del]").forEach(function(b){
+    b.addEventListener("click", function(){ logEntries.splice(parseInt(b.getAttribute("data-del"),10),1); renderLog(); renderChart(); });
+  });
+  renderChart();
+}
+function renderChart(){
+  var pts = logEntries.filter(function(e){return e.tipo==="Peso corporal";});
+  var box = $("chartBox");
+  if(pts.length<2){ box.innerHTML = pts.length ? '<p class="hint">Registra tu peso corporal en otra fecha y aquí verás tu gráfica de evolución.</p>' : ""; return; }
+  var vals = pts.map(function(p){return p.valor;});
+  var min = Math.min.apply(null,vals), max = Math.max.apply(null,vals);
+  if(max-min<2){ min-=1; max+=1; }
+  var W=520,H=150,PAD=26;
+  var coords = pts.map(function(p,i){
+    var x = PAD + i*(W-2*PAD)/(pts.length-1);
+    var y = H-PAD - (p.valor-min)*(H-2*PAD)/(max-min);
+    return [x,y];
+  });
+  var path = coords.map(function(c,i){ return (i===0?"M":"L")+c[0].toFixed(1)+","+c[1].toFixed(1); }).join(" ");
+  var dots = coords.map(function(c){ return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="4" fill="#e10600" stroke="#fff" stroke-width="1.5"/>'; }).join("");
+  box.innerHTML = '<b style="font-size:14px">Evolución de peso corporal</b><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;margin-top:8px" role="img" aria-label="Gráfica de peso corporal"><line x1="'+PAD+'" y1="'+(H-PAD)+'" x2="'+(W-PAD)+'" y2="'+(H-PAD)+'" stroke="#333"/><path d="'+path+'" fill="none" stroke="#e10600" stroke-width="2.5"/>'+dots+'<text x="'+PAD+'" y="16" fill="#a8a29e" font-size="12">'+fmt(max)+' kg</text><text x="'+PAD+'" y="'+(H-6)+'" fill="#a8a29e" font-size="12">'+fmt(min)+' kg</text><text x="'+(W-PAD)+'" y="16" fill="#fff" font-size="13" text-anchor="end" font-weight="700">'+fmt(vals[vals.length-1])+' kg hoy</text></svg>';
+}
+$("logForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = num("l-valor"); if(v==null){ toast("Pon un valor para registrar."); return; }
+  logEntries.push({fecha:$("l-fecha").value||todayISO(), tipo:$("l-tipo").value, valor:v, nota:$("l-nota").value.trim()});
+  logEntries.sort(function(a,b){ return a.fecha<b.fecha?-1:1; });
+  $("l-valor").value=""; $("l-nota").value="";
+  renderLog(); toast("Registro añadido.");
+});
+function seedLog(m){
+  var fecha = todayISO(), added=false;
+  function add(tipo, valor){ if(valor==null) return; var exists = logEntries.some(function(e){return e.fecha===fecha && e.tipo===tipo;}); if(!exists){ logEntries.push({fecha:fecha, tipo:tipo, valor:valor, nota:"Medición de simetría"}); added=true; } }
+  add("Peso corporal", m.peso); add("Pecho", m.pecho); add("Cintura", m.cintura);
+  add("Brazo derecho", m.brazoD); add("Brazo izquierdo", m.brazoI);
+  add("Muslo derecho", m.musloD); add("Muslo izquierdo", m.musloI);
+  if(added){ logEntries.sort(function(a,b){ return a.fecha<b.fecha?-1:1; }); renderLog(); }
+}
+
+/* Photos */
+document.querySelectorAll(".photo-slot input[type=file]").forEach(function(inp){
+  inp.addEventListener("change", function(){
+    var file = inp.files && inp.files[0]; if(!file) return;
+    var slot = inp.closest(".photo-slot");
+    var url = URL.createObjectURL(file);
+    var old = slot.querySelector("img"); if(old) old.remove();
+    var img = document.createElement("img"); img.src=url; img.alt="Foto de progreso: "+slot.getAttribute("data-slot");
+    slot.insertBefore(img, slot.firstChild);
+    slot.querySelector("span").textContent = "Toca para cambiar la foto";
+  });
+});
+
+/* Share */
+function shareText(){
+  if(state.score==null) return "Estoy midiendo mi simetría con DARK MUSCLE Symmetry: sin IA, con cinta métrica. ¿Cuál es tu Symmetry Score?";
+  var s = "Mi Symmetry Score DARK MUSCLE: "+state.score+"/100 — "+state.verdict+".";
+  if(state.strong.length) s += " Punto fuerte: "+state.strong.map(function(p){return p.name;}).join(", ")+".";
+  if(state.weak.length) s += " A mejorar: "+state.weak.map(function(p){return p.name.replace(" (desequilibrio)","");}).join(", ")+".";
+  if(state.rankName) s += " Ranking de fuerza: "+state.rankName+".";
+  if(state.vtaper!=null) s += " V-Taper: "+fmt(state.vtaper,2)+".";
+  s += " Sin IA, con cinta métrica. Etiqueta a @alexeymbonafau y sube el tuyo.";
+  return s;
+}
+$("copyShare").addEventListener("click", function(){
+  var txt = shareText();
+  function done(){ toast("Texto copiado. Pégalo en tu post o story de Instagram."); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallback(); }); } else fallback();
+  function fallback(){ var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ toast("Copia este texto: "+txt); } ta.remove(); }
+});
+$("downloadCard").addEventListener("click", function(){
+  var c = document.createElement("canvas"); c.width=1080; c.height=1350;
+  var x = c.getContext("2d");
+  var grad = x.createLinearGradient(0,0,1080,1350); grad.addColorStop(0,"#e10600"); grad.addColorStop(1,"#4a0200");
+  x.fillStyle=grad; x.fillRect(0,0,1080,1350);
+  x.fillStyle="rgba(255,255,255,.85)"; x.font="800 34px Archivo, sans-serif"; x.fillText("DARK MUSCLE · SYMMETRY",70,110);
+  x.fillStyle="#fff"; x.font="120px Anton, sans-serif";
+  x.fillText((state.score==null?"—":state.score)+" /100",70,300);
+  x.font="64px Anton, sans-serif"; x.fillText((state.verdict||"MIDE TU SIMETRÍA").toUpperCase(),70,400);
+  x.font="600 38px Archivo, sans-serif";
+  var lines = [
+    "Punto fuerte: "+($("scStrong").textContent||"—"),
+    "A mejorar: "+($("scWeak").textContent||"—"),
+    "Ranking de fuerza: "+($("scRank").textContent||"—"),
+    "V-Taper: "+($("scVtaper").textContent||"—"),
+    "",
+    "Sin IA. Con cinta métrica.",
+    "@alexeymbonafau · Viana, España"
+  ];
+  lines.forEach(function(l,i){ x.fillText(l,70,540+i*64); });
+  var a=document.createElement("a"); a.download="dark-muscle-symmetry.png"; a.href=c.toDataURL("image/png"); a.click();
+  toast("Tarjeta descargada en PNG, lista para Instagram.");
+});
+
+/* Nav active state */
+var navLinks = document.querySelectorAll(".topbar nav a[href^='#']");
+var obs = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){
+      navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href")==="#"+en.target.id); });
+    }
+  });
+},{rootMargin:"-40% 0px -55% 0px"});
+["medidas","simetria","fuerza","plan","progreso"].forEach(function(id){ var el=$(id); if(el) obs.observe(el); });
+})();
+</script>
+</body>
+</html>
